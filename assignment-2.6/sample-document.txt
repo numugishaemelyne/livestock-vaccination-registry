@@ -1,0 +1,9 @@
+Livestock Vaccination Registry - Assignment 2.6
+
+This sample document is an anchor file for Content Identifier and hash verification.
+It describes the vaccination registry submission and provides a stable document for
+SHA-256 and Keccak-256 integrity checks.
+
+Document: Assignment 2.6 Anchor
+Project: Livestock Vaccination Registry
+Purpose: IPFS CID and on-chain integrity demonstration

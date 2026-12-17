@@ -1,0 +1,76 @@
+Compiled 1 Solidity file successfully (evm target: paris).
+
+
+  LivestockVaccinationRegistry
+    PASS sets the deployer as owner and issuer (60ms)
+    PASS allows the owner to add an issuer
+    PASS allows the owner to remove an issuer
+    PASS reverts addIssuer for a zero address (54ms)
+    PASS reverts addIssuer for an existing issuer
+    PASS reverts removeIssuer for a zero address
+    PASS reverts removeIssuer for an unknown issuer
+    PASS blocks non-owner issuer management
+    PASS saves and retrieves a vaccination record (73ms)
+    PASS emits RecordIssued when a record is issued (45ms)
+    PASS blocks unauthorized wallets from issuing records
+    PASS blocks removed issuers from issuing records
+    PASS rejects blank record fields and duplicate IDs
+    PASS revokes a record and emits RecordRevoked (55ms)
+    PASS handles unknown, already revoked, and valid status cases (52ms)
+
+
+  15 passing (3s)
+
+
+
+Version
+=======
+> solidity-coverage: v0.8.17
+
+Instrumenting for coverage...
+=============================
+
+> LivestockVaccinationRegistry.sol
+
+Compilation:
+============
+
+Compiled 1 Solidity file successfully (evm target: paris).
+
+Network Info
+============
+> HardhatEVM: v2.30.0
+> network:    hardhat
+
+
+
+  LivestockVaccinationRegistry
+    PASS sets the deployer as owner and issuer
+    PASS allows the owner to add an issuer
+    PASS allows the owner to remove an issuer (39ms)
+    PASS reverts addIssuer for a zero address (55ms)
+    PASS reverts addIssuer for an existing issuer
+    PASS reverts removeIssuer for a zero address
+    PASS reverts removeIssuer for an unknown issuer
+    PASS blocks non-owner issuer management
+    PASS saves and retrieves a vaccination record (102ms)
+    PASS emits RecordIssued when a record is issued (73ms)
+    PASS blocks unauthorized wallets from issuing records
+    PASS blocks removed issuers from issuing records
+    PASS rejects blank record fields and duplicate IDs (55ms)
+    PASS revokes a record and emits RecordRevoked (105ms)
+    PASS handles unknown, already revoked, and valid status cases (86ms)
+
+
+  15 passing (1s)
+
+-----------------------------------|----------|----------|----------|----------|----------------|
+File                               |  % Stmts | % Branch |  % Funcs |  % Lines |Uncovered Lines |
+-----------------------------------|----------|----------|----------|----------|----------------|
+ contracts\                        |      100 |    77.78 |      100 |      100 |                |
+  LivestockVaccinationRegistry.sol |      100 |    77.78 |      100 |      100 |                |
+-----------------------------------|----------|----------|----------|----------|----------------|
+All files                          |      100 |    77.78 |      100 |      100 |                |
+-----------------------------------|----------|----------|----------|----------|----------------|
+
+> Istanbul reports written to ./coverage/ and ./coverage.json

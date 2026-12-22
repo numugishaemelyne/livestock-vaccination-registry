@@ -64,7 +64,7 @@ describe("LivestockVaccinationRegistry", function () {
       .to.be.revertedWithCustomError(registry, "NotOwner");
   });
 
-  it("saves and retrieves a vaccination record", async function () {
+  it("saves and retrieves a vaccination record with explicit exists flag", async function () {
     await registry.addIssuer(vet.address);
     await registry.connect(vet).issueRecord(recordId, "TAG-1042", "Cattle", "FMD-Trivalent");
 
@@ -75,6 +75,7 @@ describe("LivestockVaccinationRegistry", function () {
     expect(record.vaccineType).to.equal("FMD-Trivalent");
     expect(record.issuer).to.equal(vet.address);
     expect(record.revoked).to.equal(false);
+    expect(record.exists).to.equal(true);
   });
 
   it("emits RecordIssued when a record is issued", async function () {
@@ -116,6 +117,26 @@ describe("LivestockVaccinationRegistry", function () {
 
     const record = await registry.getRecord(recordId);
     expect(record.revoked).to.equal(true);
+    expect(await registry.isValid(recordId)).to.equal(false);
+  });
+
+  it("blocks a different issuer from revoking another issuer's record", async function () {
+    await registry.addIssuer(vet.address);
+    await registry.addIssuer(other.address);
+    await registry.connect(vet).issueRecord(recordId, "TAG-1042", "Cattle", "FMD-Trivalent");
+
+    await expect(registry.connect(other).revokeRecord(recordId))
+      .to.be.revertedWithCustomError(registry, "NotAuthorizedToRevoke");
+    expect(await registry.isValid(recordId)).to.equal(true);
+  });
+
+  it("allows the contract owner to revoke any record for administrative oversight", async function () {
+    await registry.addIssuer(vet.address);
+    await registry.connect(vet).issueRecord(recordId, "TAG-1042", "Cattle", "FMD-Trivalent");
+
+    await expect(registry.connect(owner).revokeRecord(recordId))
+      .to.emit(registry, "RecordRevoked")
+      .withArgs(recordId, owner.address);
     expect(await registry.isValid(recordId)).to.equal(false);
   });
 
